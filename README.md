@@ -6,6 +6,7 @@ Role for adding one or more extra CA certificates to the machine store.
 Version
 -------
 
+* `4.0.1` --- Updated to support ansible 2.22
 * `4.0.0` --- Added support for ubuntu 26.04. Removed support for 20.04
 * `3.1.1` --- Updated molecule test setup
 * `3.1.0` --- Added support for RHEL10. The role now supports os_family = redhat.

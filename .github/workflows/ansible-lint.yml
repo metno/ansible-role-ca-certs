@@ -12,14 +12,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Step 2: Install uv and set up Python
+      # Step 2: Set up uv and Python environment
       - name: Set up uv
         uses: astral-sh/setup-uv@v5
         with:
           python-version: '3.14'
           enable-cache: true
 
-      # Step 3: Run ansible-lint in an isolated environment
+      # Step 3: Create virtual environment and install tools
+      - name: Install dependencies
+        run: |
+          uv venv
+          uv pip install "ansible-core~=2.22" "ansible-lint~=26.11.0"
+
+      # Step 4: Install libvirt-provision role using ansible-galaxy
+      - name: Install libvirt-provision role
+        run: |
+          uv run ansible-galaxy role install git+https://github.com/metno/ansible-role-libvirt-provision,,libvirt-provision
+
+      # Step 5: Run ansible-lint
       - name: Run ansible-lint
         run: |
-          uv run --with "ansible-core~=2.22" --with "ansible-lint~=26.11.0" ansible-lint
+          uv run ansible-lint
